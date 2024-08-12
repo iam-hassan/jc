@@ -99,7 +99,7 @@ def parse(data, raw=False, quiet=False):
             break
 
         else:
-            entry_list = entry.split(maxsplit=4)
+            entry_list = entry.rstrip().split(maxsplit=4)
             output_line = dict(zip(header_list, entry_list))
             raw_output.append(output_line)
 
