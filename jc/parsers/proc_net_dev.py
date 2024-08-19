@@ -1,4 +1,4 @@
-"""jc - JSON Convert `/proc/net/dev` file parser
+"""jc - JSON Convert `/proc/net/dev1` file parser
 
 Usage (cli):
 
