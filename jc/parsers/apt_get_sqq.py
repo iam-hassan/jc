@@ -19,22 +19,152 @@ Schema:
 
     [
       {
-        "operation":            string,  # configure, remove, or unpack
+        "operation":            string,       # configure, remove, or unpack
         "package":              string,
-        "broken":               string or null,
+        "broken":               string/null,
         "proposed_pkg_ver":     string,
-        "existing_src":         string,
+        "existing_src":         string/null,
         "architecture":         string
       }
     ]
 
 Examples:
 
-    $ foo | jc --foo -p
-    []
+    $ apt-get -sqq | jc --apt-get-sqq -p
+    [
+      {
+        "operation": "unpack",
+        "package": "dpkg",
+        "broken": "1.19.7",
+        "proposed_pkg_ver": "1.19.8 Debian:10.13/oldstable",
+        "existing_src": "Debian-Security:10/oldstable",
+        "architecture": "amd64"
+      },
+      {
+        "operation": "unpack",
+        "package": "dpkg",
+        "broken": null,
+        "proposed_pkg_ver": "1.19.8 Debian:10.13/oldstable",
+        "existing_src": "Debian-Security:10/oldstable",
+        "architecture": "amd64"
+      },
+      {
+        "operation": "configure",
+        "package": "dpkg",
+        "broken": "1.19.7",
+        "proposed_pkg_ver": "1.19.8 Debian:10.13/oldstable",
+        "existing_src": "Debian-Security:10/oldstable",
+        "architecture": "amd64"
+      },
+      {
+        "operation": "remove",
+        "package": "dpkg",
+        "broken": "1.19.7",
+        "proposed_pkg_ver": "1.19.8 Debian:10.13/oldstable",
+        "existing_src": "Debian-Security:10/oldstable",
+        "architecture": "amd64"
+      },
+      {
+        "operation": "unpack",
+        "package": "base-files",
+        "broken": "10.3+deb10u4",
+        "proposed_pkg_ver": "10.3+deb10u13 Debian:10.13/oldstable",
+        "existing_src": null,
+        "architecture": "amd64"
+      },
+      {
+        "operation": "configure",
+        "package": "base-files",
+        "broken": null,
+        "proposed_pkg_ver": "10.3+deb10u13 Debian:10.13/oldstable",
+        "existing_src": null,
+        "architecture": "amd64"
+      },
+      {
+        "operation": "unpack",
+        "package": "dpkg",
+        "broken": "1.19.7",
+        "proposed_pkg_ver": "1.19.8 Debian:10.13/oldstable",
+        "existing_src": "Debian-Security:10/oldstable",
+        "architecture": "amd64"
+      },
+      {
+        "operation": "configure",
+        "package": "dpkg",
+        "broken": null,
+        "proposed_pkg_ver": "1.19.8 Debian:10.13/oldstable",
+        "existing_src": "Debian-Security:10/oldstable",
+        "architecture": "amd64"
+      }
+    ]
 
-    $ foo | jc --foo -p -r
-    []
+    $ apt-get -sqq | jc --apt-get-sqq -p -r
+    [
+      {
+        "operation": "Inst",
+        "package": "dpkg",
+        "broken": "1.19.7",
+        "proposed_pkg_ver": "1.19.8 Debian:10.13/oldstable",
+        "existing_src": "Debian-Security:10/oldstable",
+        "architecture": "amd64"
+      },
+      {
+        "operation": "Inst",
+        "package": "dpkg",
+        "broken": null,
+        "proposed_pkg_ver": "1.19.8 Debian:10.13/oldstable",
+        "existing_src": "Debian-Security:10/oldstable",
+        "architecture": "amd64"
+      },
+      {
+        "operation": "Conf",
+        "package": "dpkg",
+        "broken": "1.19.7",
+        "proposed_pkg_ver": "1.19.8 Debian:10.13/oldstable",
+        "existing_src": "Debian-Security:10/oldstable",
+        "architecture": "amd64"
+      },
+      {
+        "operation": "Remv",
+        "package": "dpkg",
+        "broken": "1.19.7",
+        "proposed_pkg_ver": "1.19.8 Debian:10.13/oldstable",
+        "existing_src": "Debian-Security:10/oldstable",
+        "architecture": "amd64"
+      },
+      {
+        "operation": "Inst",
+        "package": "base-files",
+        "broken": "10.3+deb10u4",
+        "proposed_pkg_ver": "10.3+deb10u13 Debian:10.13/oldstable",
+        "existing_src": null,
+        "architecture": "amd64"
+      },
+      {
+        "operation": "Conf",
+        "package": "base-files",
+        "broken": null,
+        "proposed_pkg_ver": "10.3+deb10u13 Debian:10.13/oldstable",
+        "existing_src": null,
+        "architecture": "amd64"
+      },
+      {
+        "operation": "Inst",
+        "package": "dpkg",
+        "broken": "1.19.7",
+        "proposed_pkg_ver": "1.19.8 Debian:10.13/oldstable",
+        "existing_src": "Debian-Security:10/oldstable",
+        "architecture": "amd64"
+      },
+      {
+        "operation": "Conf",
+        "package": "dpkg",
+        "broken": null,
+        "proposed_pkg_ver": "1.19.8 Debian:10.13/oldstable",
+        "existing_src": "Debian-Security:10/oldstable",
+        "architecture": "amd64"
+      }
+    ]
 """
 import re
 from typing import List, Dict
@@ -108,7 +238,7 @@ def parse(
 
         # Inst dpkg [1.19.7] (1.19.8 Debian:10.13/oldstable, Debian-Security:10/oldstable [amd64])
         #  |    |     |                       |                        |                    \architecture
-        #  |    |     |                       |                         \existing_src
+        #  |    |     |                       |                         \existing_src (optional)
         #  |    |     |                        \proposed_pkg_ver
         #  |    |      \broken (optional)
         #  |     \package
