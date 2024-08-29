@@ -28,15 +28,15 @@ Schema:
 
     [
       {
-        "file":         string/null,
-        "owner":        string/null,
-        "group":        string/null,
-        "flags":        string/null,
-        "type":         string,
-        "name":         string/null,
-        "permissions":  string,
-        "effective":    string/null,
-        "default":      boolean
+        "file":             string/null,
+        "owner":            string/null,
+        "group":            string/null,
+        "flags":            string/null,
+        "type":             string,
+        "name":             string/null,
+        "permissions":      string,
+        "effective":        string/null,
+        "default":          boolean
       }
     ]
 
