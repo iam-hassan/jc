@@ -1,8 +1,9 @@
 r"""jc - JSON Convert `csv` implicit header file parser
 
-The `csv` implicit header parser will attempt to automatically detect the delimiter
-character. If the delimiter cannot be detected it will default to comma.
-The file must have no header, and the field names will be generated as "c0", "c1", etc.
+The `csv` implicit header parser will attempt to automatically detect the
+delimiter character. If the delimiter cannot be detected it will default to
+comma. The file must have no header, and the field names will be generated
+as "c0", "c1", etc.
 
 Usage (cli):
 
@@ -79,10 +80,10 @@ import jc.utils
 
 class info():
     """Provides parser metadata (version, author, etc.)"""
-    version = '1.5'
+    version = '1.0'
     description = 'CSV implicit header file parser'
-    author = 'N/A'
-    author_email = 'N/A'
+    author = 'Gary Gurlaskie'
+    author_email = 'https://github.com/garyg1'
     details = 'Using the python standard csv library'
     compatible = ['linux', 'darwin', 'cygwin', 'win32', 'aix', 'freebsd']
     tags = ['standard', 'file', 'string']
