@@ -1,8 +1,3 @@
-<!-- imported-from-upstream -->
-**Originally created by [@kellyjonbrazil](https://github.com/kellyjonbrazil) in [kellyjonbrazil/jc](https://github.com/kellyjonbrazil/jc).** Imported under the **MIT** license with the original commit history, license, and credits preserved.
-
----
-
 [![Pypi](https://img.shields.io/pypi/v/jc.svg)](https://pypi.org/project/jc/)
 
 # JC
